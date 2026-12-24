@@ -1,12 +1,33 @@
 # Praline box cell — two Epson T3 robots, FabKit pneumatics and a box shuttle
 
+[![CI](https://github.com/sergiudanstan/praline-box-cell/actions/workflows/ci.yml/badge.svg)](https://github.com/sergiudanstan/praline-box-cell/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sergiudanstan/praline-box-cell/actions/workflows/codeql.yml/badge.svg)](https://github.com/sergiudanstan/praline-box-cell/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sergiudanstan/praline-box-cell/badge)](https://scorecard.dev/viewer/?uri=github.com/sergiudanstan/praline-box-cell)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+
 Interactive browser demo of a praline packing cell on a 1.6 × 0.8 m table: **two Epson T3-401S** SCARA robots, three flavour
 magazines with pneumatic escapements, box and lid magazines with pneumatic separators, a **3-position box shuttle** (two ISO 15552
 cylinders in tandem on a profile rail), a smart camera that checks every box against the recipe, a C-frame **lid press**, an out
 pusher and a chute with a pneumatic diverter into a good and a reject tote. Air view, electrical view, live ISO 1219 diagram, P&ID,
 PLC and robot I/O, two SPEL+ listings, recipe / camera tab, quiz, run log and five runs with faults.
 
-**Live:** https://sergiudanstan.github.io/praline-box-cell/
+**[Launch the praline packing demo](https://sergiudanstan.github.io/praline-box-cell/)** · [Releases](https://github.com/sergiudanstan/praline-box-cell/releases)
+
+> Educational browser simulation. The modeled recipe, inspection, robot and PLC examples, pneumatics and interlocks do not validate physical machinery, food safety or a production process.
+
+## Packing workflow
+
+```mermaid
+flowchart LR
+  A[Empty box and magazine feed] --> B[Recipe filling]
+  B --> C[Simulated camera inspection]
+  C -->|Pass| D[Lid and press]
+  D --> E[Good tote]
+  C -->|Fail| F[Reject tote]
+```
+
+## Quick start
 
 Locally: open `Open demo.command` (macOS), or run `python3 -m http.server 8797 --bind 127.0.0.1` in this folder and visit
 http://127.0.0.1:8797/. Tests: `npm ci --ignore-scripts && npm test && npm run test:smoke` (see CONTRIBUTING.md).
