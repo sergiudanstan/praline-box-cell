@@ -1,6 +1,6 @@
 {
   "name": "praline-box-cell",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Browser demo of a praline box cell: two Epson T3 SCARA robots, pneumatic escapements, shuttle, lid separator and press",
   "license": "MIT",
